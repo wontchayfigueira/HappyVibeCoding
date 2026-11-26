@@ -20,6 +20,9 @@ import com.happyvibe.service.TaskService;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 import java.util.List;
 
 @Component
@@ -290,6 +293,7 @@ public class MainView {
         stage.centerOnScreen();
     }
 
+
     private void showKanbanBoard(Board board, VBox container) {
 
         container.getChildren().clear();
@@ -303,6 +307,20 @@ public class MainView {
         Label subtitle = new Label("Manage your tasks and progress.");
         subtitle.setStyle("-fx-text-fill: #64748b;");
 
+        Button createTaskButton = new Button("+ Create Task");
+
+        createTaskButton.setStyle(
+                "-fx-background-color: #5267e8;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-background-radius: 8px;" +
+                        "-fx-padding: 10px 18px;"
+        );
+
+        createTaskButton.setOnAction(event ->
+                showCreateTaskDialog(board, container)
+        );
+
         HBox columns = new HBox(15);
         columns.setAlignment(Pos.TOP_CENTER);
 
@@ -315,13 +333,116 @@ public class MainView {
             columns.getChildren().add(column);
         }
 
-        container.getChildren().addAll(
+        HBox boardHeader = new HBox(
                 boardTitle,
+                new Region(),
+                createTaskButton
+        );
+
+        HBox.setHgrow(boardHeader.getChildren().get(1), Priority.ALWAYS);
+        boardHeader.setAlignment(Pos.CENTER_LEFT);
+
+        container.getChildren().addAll(
+                boardHeader,
                 subtitle,
                 columns
         );
 
         VBox.setVgrow(columns, Priority.ALWAYS);
+    }
+
+
+    private void showCreateTaskDialog(Board board, VBox container) {
+
+        Dialog<ButtonType> dialog = new Dialog<>();
+
+        dialog.setTitle("Create Task");
+        dialog.setHeaderText("Create a new task");
+
+        ButtonType saveButton = new ButtonType(
+                "Create",
+                ButtonBar.ButtonData.OK_DONE
+        );
+
+        dialog.getDialogPane().getButtonTypes().addAll(
+                saveButton,
+                ButtonType.CANCEL
+        );
+
+        TextField titleField = new TextField();
+        titleField.setPromptText("Task title");
+
+        TextField courseField = new TextField();
+        courseField.setPromptText("Course or subject");
+
+        TextArea descriptionField = new TextArea();
+        descriptionField.setPromptText("Task description");
+        descriptionField.setPrefRowCount(3);
+        descriptionField.setWrapText(true);
+
+        DatePicker deadlinePicker = new DatePicker();
+        deadlinePicker.setPromptText("Deadline (optional)");
+
+        GridPane form = new GridPane();
+
+        form.setHgap(12);
+        form.setVgap(12);
+        form.setPadding(new Insets(20));
+
+        form.add(new Label("Title:"), 0, 0);
+        form.add(titleField, 1, 0);
+
+        form.add(new Label("Course:"), 0, 1);
+        form.add(courseField, 1, 1);
+
+        form.add(new Label("Description:"), 0, 2);
+        form.add(descriptionField, 1, 2);
+
+        form.add(new Label("Deadline:"), 0, 3);
+        form.add(deadlinePicker, 1, 3);
+
+        dialog.getDialogPane().setContent(form);
+
+        dialog.getDialogPane().setPrefWidth(450);
+
+        dialog.showAndWait().ifPresent(response -> {
+
+            if (response == saveButton) {
+
+                try {
+
+                    String title = titleField.getText();
+                    String course = courseField.getText();
+                    String description = descriptionField.getText();
+
+                    LocalDate selectedDate = deadlinePicker.getValue();
+
+                    LocalDateTime dueAt = selectedDate == null
+                            ? null
+                            : selectedDate.atStartOfDay();
+
+                    taskService.createTask(
+                            board.id(),
+                            title,
+                            course,
+                            description,
+                            dueAt
+                    );
+
+                    showKanbanBoard(board, container);
+
+                } catch (IllegalArgumentException | IllegalStateException ex) {
+
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+
+                    alert.setTitle("Error creating task");
+                    alert.setHeaderText("Could not create task");
+                    alert.setContentText(ex.getMessage());
+
+                    alert.showAndWait();
+                }
+            }
+        });
     }
 
     private VBox createKanbanColumn(long boardId, TaskStatus status) {
