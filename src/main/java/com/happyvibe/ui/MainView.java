@@ -326,7 +326,7 @@ public class MainView {
 
         for (TaskStatus status : TaskStatus.values()) {
 
-            VBox column = createKanbanColumn(board.id(), status);
+            VBox column = createKanbanColumn(board, status, container);
 
             HBox.setHgrow(column, Priority.ALWAYS);
 
@@ -445,9 +445,9 @@ public class MainView {
         });
     }
 
-    private VBox createKanbanColumn(long boardId, TaskStatus status) {
+    private VBox createKanbanColumn(Board board, TaskStatus status, VBox container) {
 
-        List<TaskItem> allTasks = taskService.findByBoard(boardId);
+        List<TaskItem> allTasks = taskService.findByBoard(board.id());
 
         List<TaskItem> filteredTasks = allTasks.stream()
                 .filter(task -> task.status() == status)
@@ -483,10 +483,51 @@ public class MainView {
             description.setWrapText(true);
             description.setStyle("-fx-font-size: 12px;");
 
+            HBox buttons = new HBox(8);
+            buttons.setAlignment(Pos.CENTER_RIGHT);
+
+            if (status == TaskStatus.TODO) {
+
+                Button startButton = new Button("Start");
+
+                startButton.setOnAction(event ->
+                        changeTaskStatus(task, TaskStatus.IN_PROGRESS, board, container)
+                );
+
+                buttons.getChildren().add(startButton);
+
+            } else if (status == TaskStatus.IN_PROGRESS) {
+
+                Button backButton = new Button("Back");
+
+                backButton.setOnAction(event ->
+                        changeTaskStatus(task, TaskStatus.TODO, board, container)
+                );
+
+                Button completeButton = new Button("Complete");
+
+                completeButton.setOnAction(event ->
+                        changeTaskStatus(task, TaskStatus.DONE, board, container)
+                );
+
+                buttons.getChildren().addAll(backButton, completeButton);
+
+            } else if (status == TaskStatus.DONE) {
+
+                Button reopenButton = new Button("Reopen");
+
+                reopenButton.setOnAction(event ->
+                        changeTaskStatus(task, TaskStatus.TODO, board, container)
+                );
+
+                buttons.getChildren().add(reopenButton);
+            }
+
             taskCard.getChildren().addAll(
                     taskTitle,
                     course,
-                    description
+                    description,
+                    buttons
             );
 
             taskCard.setPadding(new Insets(12));
@@ -529,5 +570,29 @@ public class MainView {
         VBox.setVgrow(scrollPane, Priority.ALWAYS);
 
         return column;
+    }
+
+    private void changeTaskStatus(
+            TaskItem task,
+            TaskStatus newStatus,
+            Board board,
+            VBox container) {
+
+        try {
+
+            taskService.changeStatus(task.id(), newStatus);
+
+            showKanbanBoard(board, container);
+
+        } catch (RuntimeException ex) {
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+
+            alert.setTitle("Error updating task");
+            alert.setHeaderText("Could not change task status");
+            alert.setContentText(ex.getMessage());
+
+            alert.showAndWait();
+        }
     }
 }
