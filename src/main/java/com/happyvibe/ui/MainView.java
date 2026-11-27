@@ -19,6 +19,8 @@ import com.happyvibe.model.TaskStatus;
 import com.happyvibe.service.TaskService;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
+import com.happyvibe.model.SortMode;
+import java.util.Comparator;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -32,6 +34,8 @@ public class MainView {
     private final BoardRepository boardRepository;
     private final AppSession session;
     private final TaskService taskService;
+
+    private SortMode currentSortMode = SortMode.DUE_DATE;
 
     private Stage stage;
 
@@ -321,6 +325,26 @@ public class MainView {
                 showCreateTaskDialog(board, container)
         );
 
+        Label sortLabel = new Label("Sort by:");
+
+        ComboBox<SortMode> sortSelector = new ComboBox<>();
+
+        sortSelector.getItems().setAll(SortMode.values());
+
+        sortSelector.setValue(currentSortMode);
+
+        sortSelector.setOnAction(event -> {
+
+            SortMode selectedMode = sortSelector.getValue();
+
+            if (selectedMode != null) {
+
+                currentSortMode = selectedMode;
+
+                showKanbanBoard(board, container);
+            }
+        });
+
         HBox columns = new HBox(15);
         columns.setAlignment(Pos.TOP_CENTER);
 
@@ -336,6 +360,8 @@ public class MainView {
         HBox boardHeader = new HBox(
                 boardTitle,
                 new Region(),
+                sortLabel,
+                sortSelector,
                 createTaskButton
         );
 
@@ -449,8 +475,27 @@ public class MainView {
 
         List<TaskItem> allTasks = taskService.findByBoard(board.id());
 
+        Comparator<TaskItem> taskComparator = switch (currentSortMode) {
+
+            case DUE_DATE -> Comparator.comparing(
+                    TaskItem::dueAt,
+                    Comparator.nullsLast(Comparator.naturalOrder())
+            );
+
+            case COURSE -> Comparator.comparing(
+                    task -> task.course() == null ? "" : task.course(),
+                    String.CASE_INSENSITIVE_ORDER
+            );
+
+            case TITLE -> Comparator.comparing(
+                    task -> task.title() == null ? "" : task.title(),
+                    String.CASE_INSENSITIVE_ORDER
+            );
+        };
+
         List<TaskItem> filteredTasks = allTasks.stream()
                 .filter(task -> task.status() == status)
+                .sorted(taskComparator)
                 .toList();
 
         Label columnTitle = new Label(
