@@ -163,6 +163,10 @@ public class MainView {
 
         Scene scene = new Scene(root, 900, 600);
 
+        scene.getStylesheets().add(
+                getClass().getResource("/css/style.css").toExternalForm()
+        );
+
         stage.setScene(scene);
         stage.centerOnScreen();
     }
@@ -177,6 +181,7 @@ public class MainView {
         Label welcomeLabel = new Label(
                 "Welcome, " + user.username() + "!"
         );
+        welcomeLabel.getStyleClass().add("welcome-title");
         welcomeLabel.setStyle(
                 "-fx-font-size: 26px; -fx-font-weight: bold;"
         );
@@ -196,8 +201,10 @@ public class MainView {
         HBox.setHgrow(header.getChildren().get(1), Priority.ALWAYS);
         header.setAlignment(Pos.CENTER_LEFT);
         header.setPadding(new Insets(25));
+        header.getStyleClass().add("dashboard-header");
 
         Label boardsTitle = new Label("My Boards");
+        boardsTitle.getStyleClass().add("boards-title");
         boardsTitle.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
         ListView<Board> boardList = new ListView<>();
@@ -213,6 +220,7 @@ public class MainView {
 
         VBox kanbanContent = new VBox(15);
         kanbanContent.setPadding(new Insets(20));
+        kanbanContent.getStyleClass().add("dashboard-content");
 
         Label instruction = new Label(
                 "Select a board to see its tasks."
@@ -281,6 +289,7 @@ public class MainView {
 
         sidebar.setPadding(new Insets(20));
         sidebar.setPrefWidth(250);
+        sidebar.getStyleClass().add("dashboard-sidebar");
 
         VBox.setVgrow(boardList, Priority.ALWAYS);
 
@@ -292,6 +301,10 @@ public class MainView {
         root.setStyle("-fx-background-color: #f4f6fb;");
 
         Scene scene = new Scene(root, 1100, 700);
+
+        scene.getStylesheets().add(
+                getClass().getResource("/css/style.css").toExternalForm()
+        );
 
         stage.setScene(scene);
         stage.centerOnScreen();
@@ -512,19 +525,23 @@ public class MainView {
         for (TaskItem task : filteredTasks) {
 
             VBox taskCard = new VBox(8);
+            taskCard.getStyleClass().add("task-card");
 
             Label taskTitle = new Label(task.title());
+            taskTitle.getStyleClass().add("task-title");
             taskTitle.setStyle(
                     "-fx-font-size: 14px; -fx-font-weight: bold;"
             );
             taskTitle.setWrapText(true);
 
             Label course = new Label(task.course());
+            course.getStyleClass().add("task-info");
             course.setStyle(
                     "-fx-font-size: 12px; -fx-text-fill: #64748b;"
             );
 
             Label description = new Label(task.description());
+            description.getStyleClass().add("task-info");
             description.setWrapText(true);
             description.setStyle("-fx-font-size: 12px;");
 
@@ -604,6 +621,7 @@ public class MainView {
                 columnTitle,
                 scrollPane
         );
+        column.getStyleClass().add("kanban-column");
 
         column.setPadding(new Insets(15));
         column.setMinWidth(200);
