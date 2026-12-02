@@ -1,11 +1,11 @@
 package com.happyvibe;
 
+import com.happyvibe.ui.MainView;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
-import com.happyvibe.ui.MainView;
 
 public class JavaFxApplication extends Application {
     private ConfigurableApplicationContext context;

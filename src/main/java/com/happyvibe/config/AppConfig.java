@@ -1,5 +1,4 @@
-
-package com.happyvibe;
+package com.happyvibe.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,14 +9,13 @@ import java.time.Clock;
 
 @Configuration
 public class AppConfig {
-
     @Bean
-    public PasswordEncoder passwordEncoder() {
+    PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
     @Bean
-    public Clock clock() {
+    Clock clock() {
         return Clock.systemDefaultZone();
     }
 }

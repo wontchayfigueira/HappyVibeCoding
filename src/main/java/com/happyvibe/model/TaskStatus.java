@@ -15,4 +15,3 @@ public enum TaskStatus {
         return label;
     }
 }
-

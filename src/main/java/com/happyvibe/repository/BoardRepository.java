@@ -40,6 +40,12 @@ public class BoardRepository {
         return boardId;
     }
 
+    public void delete(long boardId) {
+        if (jdbc.update("DELETE FROM boards WHERE id = ?", boardId) == 0) {
+            throw new IllegalArgumentException("Board not found.");
+        }
+    }
+
     public Optional<Board> findById(long boardId) {
         List<Board> result = jdbc.query(
                 "SELECT id, name, owner_id FROM boards WHERE id = ?",

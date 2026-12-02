@@ -72,59 +72,14 @@ public class TaskRepository {
                 userId);
     }
 
-    public void updateStatus(long taskId, TaskStatus status) {
-
-        if (status == null) {
-            throw new IllegalArgumentException("Task status cannot be null");
-        }
-
-        int rowsAffected = jdbc.update(
-                "UPDATE tasks SET status = ? WHERE id = ?",
-                status.name(),
-                taskId
-        );
-
-        if (rowsAffected == 0) {
-            throw new IllegalArgumentException("Task not found: " + taskId);
-        }
-    }
-
-    public void update(long taskId, String title, String course,
-                       String description, LocalDateTime dueAt) {
-
-        if (title == null || title.isBlank()) {
-            throw new IllegalArgumentException("Task title cannot be empty");
-        }
-
-        String sql = """
-            UPDATE tasks
-            SET title = ?, course = ?, description = ?, due_at = ?
-            WHERE id = ?
-            """;
-
-        int rowsAffected = jdbc.update(
-                sql,
-                title.trim(),
-                course,
-                description,
-                dueAt == null ? null : dueAt.toString(),
-                taskId
-        );
-
-        if (rowsAffected == 0) {
-            throw new IllegalArgumentException("Task not found: " + taskId);
-        }
-    }
-
     public void delete(long taskId) {
-        int rowsAffected = jdbc.update(
-                "DELETE FROM tasks WHERE id = ?",
-                taskId
-        );
-
-        if (rowsAffected == 0) {
-            throw new IllegalArgumentException("Task not found: " + taskId);
+        if (jdbc.update("DELETE FROM tasks WHERE id = ?", taskId) == 0) {
+            throw new IllegalArgumentException("Task not found.");
         }
+    }
+
+    public void updateStatus(long taskId, TaskStatus status) {
+        jdbc.update("UPDATE tasks SET status = ? WHERE id = ?", status.name(), taskId);
     }
 
     @Transactional
