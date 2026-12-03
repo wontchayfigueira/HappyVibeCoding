@@ -1,6 +1,6 @@
 .root { -fx-font-family: "Arial"; -fx-font-size: 13px; -fx-text-fill: #243247; }
 .login-background, .app-root { -fx-background-color: #f4f6fa; }
-.login-card { -fx-background-color: white; -fx-background-radius: 18px; -fx-border-color: #e4e8ef; -fx-border-radius: 18px; -fx-effect: dropshadow(gaussian, rgba(30,40,70,0.10), 28, 0.2, 0, 10); }
+.login-card { -fx-background-color: white; -fx-background-radius: 18px; -fx-border-color: #e4e8ef; -fx-border-radius: 18px; }
 .logo { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #5d52d9; }
 .subtitle { -fx-font-size: 16px; -fx-text-fill: #66758a; -fx-padding: 0 0 14px 0; }
 .demo-note { -fx-background-color: #f3f1ff; -fx-background-radius: 8px; -fx-padding: 10px; -fx-text-fill: #5c5589; }
@@ -31,3 +31,35 @@
 .board-scroll { -fx-background-color: transparent; -fx-border-color: transparent; }
 .list-view { -fx-background-color: #f8f9fc; -fx-border-color: #e1e6ee; -fx-border-radius: 7px; -fx-background-radius: 7px; }
 .text-field, .password-field, .text-area, .date-picker, .combo-box { -fx-background-radius: 7px; -fx-border-radius: 7px; -fx-border-color: #d7dde6; -fx-background-color: white; }
+
+/* Flat styling: remove effects from the login and dashboard. */
+.root, .root * {
+    -fx-effect: null;
+}
+
+/* Solid fills for the built-in JavaFX control surfaces. */
+.combo-box-base > .arrow-button,
+.date-picker > .arrow-button {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 0 7px 7px 0;
+}
+.text-area .content {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 7px;
+}
+.scroll-bar, .scroll-bar > .track,
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button {
+    -fx-background-color: #eef1f6;
+}
+.scroll-bar > .thumb {
+    -fx-background-color: #cbd3df;
+    -fx-background-radius: 5px;
+}
+
+/* Keep keyboard focus visible without using shadows. */
+.button:focused, .text-field:focused, .password-field:focused,
+.text-area:focused, .date-picker:focused, .combo-box:focused,
+.list-view:focused {
+    -fx-border-color: #6258df;
+    -fx-border-radius: 7px;
+}
