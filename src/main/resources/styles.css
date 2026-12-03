@@ -1,124 +1,66 @@
-/* Plain JavaFX interface: solid colors, square corners and no effects. */
-.root {
-    -fx-font-family: "Arial";
-    -fx-font-size: 13px;
-    -fx-base: #eeeeee;
-    -fx-background: #ffffff;
-    -fx-control-inner-background: #ffffff;
-    -fx-accent: #dce5ef;
-    -fx-focus-color: #555555;
-    -fx-faint-focus-color: transparent;
-    -fx-background-color: #ffffff;
-    -fx-text-fill: #222222;
-}
-.root, *, .root * {
-    -fx-effect: null;
-    -fx-background-radius: 0;
-    -fx-border-radius: 0;
-}
-.label { -fx-text-fill: #222222; }
-.login-background, .app-root { -fx-background-color: #ffffff; }
-.login-card { -fx-background-color: #ffffff; -fx-border-color: #bcbcbc; }
-.logo { -fx-font-size: 26px; -fx-font-weight: bold; }
-.subtitle { -fx-font-size: 15px; -fx-text-fill: #555555; -fx-padding: 0 0 12px 0; }
-.demo-note { -fx-text-fill: #555555; -fx-padding: 8px 0 0 0; }
-.top-bar { -fx-background-color: #ffffff; -fx-border-color: transparent transparent #bcbcbc transparent; }
-.top-brand { -fx-font-size: 19px; -fx-font-weight: bold; }
-.sidebar, .notifications-panel { -fx-background-color: #ffffff; -fx-border-color: #c8c8c8; }
-.section-title, .column-title { -fx-font-size: 14px; -fx-font-weight: bold; }
-.board-title, .empty-title { -fx-font-size: 20px; -fx-font-weight: bold; }
-
-/* Replace the built-in layered/gradient button backgrounds. */
-.button, .primary-button, .secondary-button, .danger-button {
-    -fx-background-color: #eeeeee;
-    -fx-background-insets: 0;
-    -fx-border-color: #aaaaaa;
-    -fx-border-width: 1;
-    -fx-text-fill: #222222;
-    -fx-padding: 6px 9px;
-    -fx-font-weight: normal;
-}
-.button:hover { -fx-background-color: #e2e2e2; }
-.button:pressed { -fx-background-color: #d4d4d4; }
-.danger-button { -fx-text-fill: #a00000; }
-.button:disabled { -fx-opacity: 0.5; }
-
-.kanban-column { -fx-background-color: #f7f7f7; -fx-border-color: #c8c8c8; }
-.task-card, .invite-card, .notification-card { -fx-background-color: #ffffff; -fx-border-color: #c8c8c8; }
+.root { -fx-font-family: "Arial"; -fx-font-size: 13px; -fx-text-fill: #243247; }
+.login-background, .app-root { -fx-background-color: #f4f6fa; }
+.login-card { -fx-background-color: white; -fx-background-radius: 18px; -fx-border-color: #e4e8ef; -fx-border-radius: 18px; }
+.logo { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #5d52d9; }
+.subtitle { -fx-font-size: 16px; -fx-text-fill: #66758a; -fx-padding: 0 0 14px 0; }
+.demo-note { -fx-background-color: #f3f1ff; -fx-background-radius: 8px; -fx-padding: 10px; -fx-text-fill: #5c5589; }
+.top-bar { -fx-background-color: white; -fx-border-color: transparent transparent #e4e8ef transparent; }
+.top-brand { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #5d52d9; }
+.sidebar, .notifications-panel { -fx-background-color: #ffffff; -fx-border-color: #e4e8ef; }
+.section-title, .column-title { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #324055; }
+.board-title { -fx-font-size: 22px; -fx-font-weight: bold; }
+.primary-button { -fx-background-color: #6258df; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7px; -fx-padding: 8px 12px; }
+.primary-button:hover { -fx-background-color: #5349ca; }
+.secondary-button { -fx-background-color: white; -fx-text-fill: #46546a; -fx-border-color: #d9dfe8; -fx-border-radius: 7px; -fx-background-radius: 7px; -fx-padding: 7px 11px; }
+.danger-button { -fx-background-color: #fff0f0; -fx-text-fill: #b33737; -fx-border-color: #ffcfcf; -fx-border-radius: 7px; -fx-background-radius: 7px; -fx-padding: 6px 10px; }
+.kanban-column { -fx-background-color: #eef1f6; -fx-background-radius: 12px; }
+.task-card, .invite-card, .notification-card { -fx-background-color: white; -fx-background-radius: 10px; -fx-border-color: #e1e6ee; -fx-border-radius: 10px; }
 .invite-card, .notification-card { -fx-padding: 10px; }
-.task-overdue { -fx-border-color: #a00000; }
-.task-title { -fx-font-size: 14px; -fx-font-weight: bold; }
-.task-description, .task-meta, .muted { -fx-text-fill: #555555; }
-.muted-small { -fx-text-fill: #555555; -fx-font-size: 11px; }
+.task-overdue { -fx-border-color: #ef9c9c; -fx-border-width: 1.5px; }
+.task-title { -fx-font-size: 15px; -fx-font-weight: bold; }
+.task-description, .task-meta, .muted { -fx-text-fill: #77859a; }
+.muted-small { -fx-text-fill: #8491a3; -fx-font-size: 11px; }
 .small-bold { -fx-font-weight: bold; }
-.course-label { -fx-text-fill: #555555; -fx-font-size: 11px; }
-.deadline-pill { -fx-font-size: 11px; -fx-font-weight: bold; }
-.deadline-overdue { -fx-text-fill: #a00000; }
-.deadline-soon { -fx-text-fill: #805000; }
-.deadline-completed { -fx-text-fill: #21613a; }
-.deadline-normal { -fx-text-fill: #555555; }
+.course-label { -fx-background-color: #f0edff; -fx-text-fill: #5d52d9; -fx-padding: 4px 7px; -fx-background-radius: 5px; -fx-font-size: 10px; -fx-font-weight: bold; }
+.deadline-pill { -fx-padding: 4px 7px; -fx-background-radius: 6px; -fx-font-size: 10px; -fx-font-weight: bold; }
+.deadline-overdue { -fx-background-color: #ffe8e8; -fx-text-fill: #c23b3b; }
+.deadline-soon { -fx-background-color: #fff2d9; -fx-text-fill: #a56c0b; }
+.deadline-completed { -fx-background-color: #e5f7ed; -fx-text-fill: #27825a; }
+.deadline-normal { -fx-background-color: #edf2f7; -fx-text-fill: #5c6c80; }
+.empty-title { -fx-font-size: 22px; -fx-font-weight: bold; }
+.board-scroll { -fx-background-color: transparent; -fx-border-color: transparent; }
+.list-view { -fx-background-color: #f8f9fc; -fx-border-color: #e1e6ee; -fx-border-radius: 7px; -fx-background-radius: 7px; }
+.text-field, .password-field, .text-area, .date-picker, .combo-box { -fx-background-radius: 7px; -fx-border-radius: 7px; -fx-border-color: #d7dde6; -fx-background-color: white; }
 
-/* Flat input fields, lists, and dropdowns. */
-.text-field, .password-field, .text-area, .combo-box-base, .date-picker,
-.list-view, .combo-box-popup > .list-view, .date-picker-popup {
-    -fx-background-color: #ffffff;
-    -fx-background-insets: 0;
-    -fx-border-color: #aaaaaa;
-    -fx-border-width: 1;
+/* Flat styling: remove effects from the login and dashboard. */
+.root, .root * {
+    -fx-effect: null;
 }
-.text-area .content, .text-area .scroll-pane, .text-area .viewport,
-.scroll-pane, .scroll-pane > .viewport, .board-scroll {
-    -fx-background-color: #ffffff;
-    -fx-background-insets: 0;
-    -fx-border-color: transparent;
-}
-.combo-box-base > .arrow-button, .date-picker > .arrow-button {
-    -fx-background-color: #eeeeee;
-    -fx-background-insets: 0;
-    -fx-border-color: transparent transparent transparent #aaaaaa;
-}
-.combo-box-base > .arrow-button > .arrow, .date-picker > .arrow-button > .arrow {
-    -fx-background-color: #555555;
-    -fx-background-insets: 0;
-}
-.date-picker > .text-field { -fx-border-color: transparent; }
-.list-cell { -fx-background-color: #ffffff; -fx-text-fill: #222222; }
-.list-cell:filled:hover { -fx-background-color: #eeeeee; }
-.list-cell:filled:selected, .list-view:focused .list-cell:filled:selected {
-    -fx-background-color: #dce5ef;
-    -fx-text-fill: #222222;
-}
-.scroll-bar, .scroll-bar > .track, .scroll-bar > .track-background,
-.scroll-bar > .increment-button, .scroll-bar > .decrement-button, .scroll-pane > .corner {
-    -fx-background-color: #eeeeee;
-    -fx-background-insets: 0;
-}
-.scroll-bar > .thumb { -fx-background-color: #bcbcbc; -fx-background-insets: 0; }
-.scroll-bar > .increment-button > .increment-arrow,
-.scroll-bar > .decrement-button > .decrement-arrow {
-    -fx-background-color: #555555;
-    -fx-background-insets: 0;
-}
-.check-box > .box { -fx-background-color: #ffffff; -fx-background-insets: 0; -fx-border-color: #888888; }
-.check-box:selected > .box > .mark { -fx-background-color: #222222; -fx-background-insets: 0; }
-.separator .line { -fx-border-color: #c8c8c8 transparent transparent transparent; -fx-border-insets: 0; }
 
-/* Dialogs and popups use the same plain stylesheet. */
-.dialog-pane, .dialog-pane > .header-panel, .dialog-pane > .button-bar,
-.date-picker-popup > .month-year-pane, .date-picker-popup > .calendar-grid,
-.date-picker-popup .day-cell, .date-picker-popup .spinner .button {
+/* Solid fills for the built-in JavaFX control surfaces. */
+.combo-box-base > .arrow-button,
+.date-picker > .arrow-button {
     -fx-background-color: #ffffff;
-    -fx-background-insets: 0;
+    -fx-background-radius: 0 7px 7px 0;
 }
-.date-picker-popup .day-cell:hover, .date-picker-popup .selected {
-    -fx-background-color: #dce5ef;
+.text-area .content {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 7px;
 }
-.date-picker-popup .previous-month, .date-picker-popup .next-month { -fx-text-fill: #777777; }
-.tooltip { -fx-background-color: #ffffff; -fx-background-insets: 0; -fx-text-fill: #222222; -fx-border-color: #888888; }
+.scroll-bar, .scroll-bar > .track,
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button {
+    -fx-background-color: #eef1f6;
+}
+.scroll-bar > .thumb {
+    -fx-background-color: #cbd3df;
+    -fx-background-radius: 5px;
+}
 
-/* Keep keyboard focus clear using a border, not a glow. */
+/* Keep keyboard focus visible without using shadows. */
 .button:focused, .text-field:focused, .password-field:focused,
-.text-area:focused, .combo-box-base:focused, .date-picker:focused,
-.list-view:focused, .check-box:focused > .box {
-    -fx-border-color: #444444;
+.text-area:focused, .date-picker:focused, .combo-box:focused,
+.list-view:focused {
+    -fx-border-color: #6258df;
+    -fx-border-radius: 7px;
+
 }
